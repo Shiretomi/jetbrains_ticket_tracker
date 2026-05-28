@@ -1,17 +1,17 @@
-import sys
-sys.path.append("./src")
+
+import time
+import re
 
 import asyncio
-import time
 import redis
 import html as html_py
-import re
 
 from bs4 import BeautifulSoup, Comment
 from components import kb
 from aiogram import Bot, html
 from aiogram.enums import ParseMode
 from loguru import logger
+
 from common.utils.tickets_api import TicketsAPI
 from common.utils.config import config
 from common.monitoring.metrics import start_metrics_server
