@@ -14,7 +14,7 @@ import requests
 import os, re
 
 SCRIPTS_FOLDER = "./scripts"
-    
+
 BOT_NAME = requests.get(f"https://api.telegram.org/bot{config['telegram_token']}/getMe").json()['result']['username']
 
 DESCRIPTION_PATTERN = re.compile(r'^#\s*Description:\s*(.*)$', re.IGNORECASE | re.MULTILINE)
@@ -37,7 +37,7 @@ def init_scripts(bot):
         ))
 
         return builder.as_markup()
-    
+
     async def cancel_kb():
         builder = InlineKeyboardBuilder()
         builder.add(InlineKeyboardButton(
@@ -51,14 +51,14 @@ def init_scripts(bot):
         header = f"# Description: {description}\n"
         with open(path, 'r') as f:
             content = f.read()
-        
+
         lines = content.splitlines()
 
         if lines and lines[0].startswith("#!"):
             lines.insert(1, header)
         else:
             lines.insert(0, header)
-        
+
         rdy_content = "\n".join(lines)
         with open(path, 'w') as f:
             f.write(rdy_content)
@@ -82,7 +82,7 @@ def init_scripts(bot):
 
                     if found_description:
                         description = found_description.group(1).strip()
-            
+
             except Exception as e:
                 logger.error(type(e).__name__)
 
@@ -90,7 +90,7 @@ def init_scripts(bot):
             link = f"https://t.me/{BOT_NAME}?start={payload}"
 
             scripts_info.append(f"{html.link(script, link)} - {html.italic(description)}")
-        
+
         return scripts_info
 
     def write_script(script_name, code):
@@ -119,13 +119,13 @@ def init_scripts(bot):
 
         try:
             msg = f"{html.bold(script_name)}\nДля прямого использования в терминале:\n"
-            
+
             match script_name:
                 case script_name if script_name.endswith(".py"):
                     script_content = f"($which python) << EOF\n{script_content}\nEOF"
                 case _:
                     pass
-            
+
             await message.answer(f"{msg}{html.pre(html.quote(script_content))}", parse_mode=ParseMode.HTML, reply_markup=keyboard)
         except Exception as e:
             logger.error(e)
@@ -134,7 +134,7 @@ def init_scripts(bot):
             await message.answer_document(caption=f"{msg}", parse_mode=ParseMode.HTML, reply_markup=keyboard, document=file)
 
 
-    # ДОБАВЛЕНИЕ СКРИПТОВ    
+    # ДОБАВЛЕНИЕ СКРИПТОВ
     @bot.message(Command("add_scripts"), acl.isSupportTeam())
     async def add_script(message: Message, state: FSMContext):
         code_example = html.pre('#!/bin/bash\n\nsome_useful_code\n\necho \"something\"')
@@ -176,7 +176,7 @@ def init_scripts(bot):
         name = final_data.get("name")
         description = final_data.get("description")
         path = os.path.join(SCRIPTS_FOLDER, name)
-        
+
         script_type = final_data.get("script_type")
         if script_type == "text":
             with open(path, 'w', encoding="utf-8", errors="ignore") as f:
@@ -186,7 +186,7 @@ def init_scripts(bot):
             file_id = final_data.get('file_id')
             file = await bot.get_file(file_id)
             await bot.download_file(file.file_path, path)
-        
+
         insert_description(path, description)
 
         await state.clear()

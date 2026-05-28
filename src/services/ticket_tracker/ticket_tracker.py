@@ -1,4 +1,3 @@
-
 import time
 import re
 
@@ -7,10 +6,11 @@ import redis
 import html as html_py
 
 from bs4 import BeautifulSoup, Comment
-from components import kb
 from aiogram import Bot, html
 from aiogram.enums import ParseMode
 from loguru import logger
+
+from services.ticket_tracker.components import kb
 
 from common.utils.tickets_api import TicketsAPI
 from common.utils.config import config
@@ -36,14 +36,14 @@ bot = Bot(TOKEN)
 
 def clean_ms_word_html(html):
     soup = BeautifulSoup(html, 'html.parser')
-    
+
     for comment in soup.find_all(string=lambda text: isinstance(text, Comment)):
         comment.extract()
-        
+
     for tag in soup.find_all(True):
-        tag.attrs = {name: value for name, value in tag.attrs.items() 
+        tag.attrs = {name: value for name, value in tag.attrs.items()
                      if not name.startswith('mso-')}
-        
+
     return soup.prettify()
 
 def format_text(text):

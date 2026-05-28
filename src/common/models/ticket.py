@@ -22,7 +22,7 @@ class Ticket:
         self.SLA_ends = SLA_ends
         self.name = name
         self.assignee = assignee
-        self.raw_data = raw_data 
+        self.raw_data = raw_data
 
     @classmethod
     def from_json(cls, ticket):
@@ -36,14 +36,14 @@ class Ticket:
         SLA_ends = raw_data["fields"][0]["value"] if isinstance(raw_data["fields"][0]["value"], int) else "0"
         #print(raw_data["fields"][4]["value"]['name'], ticket_id)
         assignee = cls._assignee_setter(cls, ticket)
-        
+
         return cls(ticket_id, created_at, reporter, description, fields, SLA_ends, name, assignee, raw_data)
-    
+
 
     @classmethod
     def from_youtrack(cls, id):
         raw_data = requests.get(url=f"{cls.BASE_URL}{id}{cls.ATTRIBS}", headers=cls.HEADERS, verify=False).json()
-        
+
         created_at = dt.fromtimestamp(raw_data["created"]/1000)
         reporter = raw_data["reporter"]
         description = raw_data["description"]
@@ -66,9 +66,9 @@ class Ticket:
         assignee = "None"
         reporter = "None"
         created_at = "None"
-        
+
         return cls(ticket_id, created_at, reporter, description, fields, SLA_ends, name, assignee, raw_data)
-    
+
     @classmethod
     def spam(cls, id):
         raw_data = requests.get(url=f"{cls.BASE_URL}{id}{cls.ATTRIBS}", headers=cls.HEADERS, verify=False).json()
@@ -80,18 +80,18 @@ class Ticket:
         assignee = "None"
         reporter = "None"
         created_at = "None"
-        
+
         return cls(ticket_id, created_at, reporter, description, fields, SLA_ends, name, assignee, raw_data)
-    
 
 
-    def _assignee_setter(self, raw_data) -> str:     
-        for index, field in enumerate(raw_data["fields"]): 
+
+    def _assignee_setter(self, raw_data) -> str:
+        for index, field in enumerate(raw_data["fields"]):
             if field.get("projectCustomField", {}).get("bundle",{}).get("$type"):
                 if field["projectCustomField"]["bundle"]["$type"] == "UserBundle":
                     return field["value"]["email"]
         return "none"
-    
+
 #class TicketModel(Base):
 #    __tablename__ = "tickets"
 #

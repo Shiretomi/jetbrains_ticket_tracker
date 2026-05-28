@@ -14,7 +14,7 @@ class TicketsAPI:
             f'Authorization': f'Bearer {TOKEN}',
             'Content-Type': 'application/json'
         }
-    
+
     def __init__(self):
         pass
 
@@ -24,12 +24,12 @@ class TicketsAPI:
         full_url = f"{URL}{ATTRIBS}"
 
         formated_ticket = Ticket.spam(ticket_id)
-        
+
         fields = [
             {
                 "$type": "MultiOwnedIssueCustomField",
                 "id": "158-10166",
-                "value": 
+                "value":
                 [
                     {
                     "description": None,
@@ -99,7 +99,7 @@ class TicketsAPI:
             "summary":f"{formated_ticket.name}",
             "usesMarkdown":True
         }
-        
+
         response = requests.post(full_url, headers=self.HEADERS, data=json.dumps(data))
         response_2 = requests.post(full_url, headers=self.HEADERS, data=json.dumps(data2))
         response_3 = requests.post(full_url, headers=self.HEADERS, data=json.dumps(data3))
@@ -127,13 +127,13 @@ class TicketsAPI:
         full_url = f"{URL}{ATTRIBS}"
 
         tickets = requests.post(url=full_url, data=DATA, headers=self.HEADERS).json()
-        
+
         formated_tickets = []
 
         for ticket in tickets:
             formated_ticket = Ticket.from_json(ticket)
             formated_tickets.append(formated_ticket)
-        
+
         return formated_tickets
 
     def get_new_ticket(self) -> list:
@@ -148,7 +148,7 @@ class TicketsAPI:
             print(ticket)
             new_ticket = Ticket.new_ticket(ticket)
             new_tickets.append(new_ticket)
-        
+
         return new_tickets
 
     def _get_tickets_ids_for_sla_check(self) -> list:
@@ -163,20 +163,20 @@ class TicketsAPI:
             formated_dict.append({"id": ticket['id']})
 
         return formated_dict
-    
+
     def get_tickets_info_for_sla_check(self) -> list:
         URL = f"{self.BASE_URL}/api/issuesGetter"
         ATTRIBS = "?$top=-1&$skip=0&fields=id,reporter(issueRelatedGroup(@permittedGroups),id,ringId,login,name,email,isEmailVerified,guest,fullName,avatarUrl,online,banned,banBadge,canReadProfile,isLocked,userType(id)),resolved,updated,created,unauthenticatedReporter,fields(value(id,minutes,presentation,name,description,localizedName,isResolved,color(@color),buildIntegration,buildLink,text,issueRelatedGroup(@permittedGroups),ringId,login,email,isEmailVerified,guest,fullName,avatarUrl,online,banned,banBadge,canReadProfile,isLocked,userType(id),allUsersGroup,icon,teamForProject(name,shortName)),id,$type,hasStateMachine,isUpdatable,projectCustomField($type,id,field(id,name,ordinal,aliases,localizedName,fieldType(id,presentation,isBundleType,valueType,isMultiValue)),bundle(id,$type),canBeEmpty,emptyFieldText,hasRunningJob,ordinal,isSpentTime,isPublic),searchResults(id,textSearchResult(highlightRanges(@textRange),textRange(@textRange))),pausedTime),project(id,ringId,name,shortName,iconUrl,template,pinned,archived,isDemo,organization(),hasArticles,team(@permittedGroups),fieldsSorted,restricted,plugins(timeTrackingSettings(id,enabled),helpDeskSettings(id,enabled,defaultForm(uuid,title)),vcsIntegrationSettings(hasVcsIntegrations),grazie(disabled))),visibility($type,implicitPermittedUsers(@user),permittedGroups(@permittedGroups),permittedUsers(@user)),tags(id,name,color(@color)),votes,voters(hasVote),watchers(hasStar),usersTyping(timestamp,user(@user)),canUndoComment,idReadable,summary;@user:id,ringId,login,name,email,isEmailVerified,guest,fullName,avatarUrl,online,banned,banBadge,canReadProfile,isLocked,userType(id);@permittedGroups:id,name,ringId,allUsersGroup,icon,teamForProject(name,shortName);@color:id,background,foreground;@textRange:startOffset,endOffset"
         DATA = json.dumps(self._get_tickets_ids_for_sla_check())
-    
+
         full_url = f"{URL}{ATTRIBS}"
 
         tickets = requests.post(url=full_url, data=DATA, headers=self.HEADERS).json()
-        
+
         formated_tickets = []
 
         for ticket in tickets:
             formated_ticket = Ticket.from_json(ticket)
             formated_tickets.append(formated_ticket)
-        
+
         return formated_tickets

@@ -58,7 +58,7 @@ def init_callbacks(bot):
         await state.clear()
         await callback.message.edit_reply_markup(callback.inline_message_id, reply_markup=None)
         await callback.bot.send_message(chat_id=callback.from_user.id, text=msg)
-        
+
     @bot.callback_query(Select.next_option, F.data == "spam_no")
     async def spam_no(callback: types.CallbackQuery, state: FSMContext):
         data = await state.get_data()
@@ -80,7 +80,7 @@ def init_callbacks(bot):
         if link and link.startswith("https"):
             link = link.replace("pastebin.com/", "pastebin.com/raw/")
             msg = html.bold("Ссылка для скачивания и запуска:\n")
-            
+
             match script_name:
                 case script_name if script_name.endswith(".py"):
                     command = f"curl -sSL {link} | $(which python3)"

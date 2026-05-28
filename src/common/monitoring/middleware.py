@@ -6,8 +6,8 @@ from aiogram.types import CallbackQuery, Message
 from prometheus_client import Counter, Histogram
 
 COMMANDS_COUNT = Counter(
-    'bot_commands', 
-    'Total commands processed', 
+    'bot_commands',
+    'Total commands processed',
     ['handler_name', 'status']
 )
 
@@ -19,9 +19,9 @@ LATENCY = Histogram(
 
 class MetricsMiddleware(BaseMiddleware):
     async def __call__(
-            self, 
+            self,
             handler: Callable[[Message, Dict[str, Any]], Awaitable[Any]],
-            event: Message, 
+            event: Message,
             data: Dict[str, Any]
             ) -> Any:
         handler_obj = data.get('handler')
@@ -41,9 +41,9 @@ class MetricsMiddleware(BaseMiddleware):
 
 class CallbacksMiddleware(BaseMiddleware):
     async def __call__(
-            self, 
+            self,
             handler: Callable[[CallbackQuery, Dict[str, Any]], Awaitable[Any]],
-            event: CallbackQuery, 
+            event: CallbackQuery,
             data: Dict[str, Any]
             ) -> Any:
         handler_obj = data.get('handler')

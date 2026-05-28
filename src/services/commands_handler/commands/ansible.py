@@ -7,7 +7,7 @@ from common.utils.config import config
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 from aiogram.types.inline_keyboard_button import InlineKeyboardButton
 from aiogram.enums import ParseMode
-from aiogram.filters import Command 
+from aiogram.filters import Command
 from aiogram.types import Message
 from aiogram import Bot, html, F, types
 
@@ -50,7 +50,7 @@ def init_ansible(bot):
         sent_message = await callback.message.answer(f"Обновление Sup_demo\n\n\
 Прогресс:\
 \n\n", parse_mode=ParseMode.HTML)
-        
+
         await run_ansible_playbook(sent_message.chat.id, sent_message.message_id, sent_message.text)
 
     @bot.callback_query(F.data == "cancel_supdemo", acl.isSupportTeam())
@@ -60,12 +60,12 @@ def init_ansible(bot):
     @bot.message(Command("update_supdemo"), acl.isSupportTeam(), acl.isTimeToUpdate())
     async def update(message: Message):
         await message.answer("Хотите обновить Sup_demo?", reply_markup=await confirm_kb())
-        
+
 
     async def run_ansible_playbook(chat_id, message_id, original_text):
         path_to_playbook = os.path.join("/app", "ansible", "update.yml")
         path_to_hosts = os.path.join("/app", "ansible", "hosts.ini")
-        
+
         start_time = time.perf_counter()
 
         process = await asyncio.create_subprocess_exec(
@@ -102,7 +102,7 @@ def init_ansible(bot):
                 if NEW_HASH_TRIGGER in decoded_line:
                     new_hash = decoded_line.split(NEW_HASH_TRIGGER)[1][:-1]
 
-        
+
             #обновление статуса бота
             if current_status != last_status:
                 try:
@@ -113,7 +113,7 @@ def init_ansible(bot):
                             text_to_edit = f'{text_to_edit}\n{html.code(current_status)}'
                         case _:
                             text_to_edit = f'{text_to_edit} ✅\n{html.code(current_status)}'
-                    
+
                     await BOT.edit_message_text(
                         chat_id=chat_id,
                         message_id=message_id,
@@ -134,7 +134,7 @@ def init_ansible(bot):
         if process.returncode == 0:
             builds = f'{html.code(current_hash)} >> {html.code(new_hash)}'
             message = f'{text_to_edit} ✅\n\n✅ Обновление успешно завершено!\n\nВерсия билда\n{builds}\n\nОбновлено за\n{time_str}'
-            
+
             await BOT.edit_message_text(
                 chat_id=chat_id,
                 message_id=message_id,
