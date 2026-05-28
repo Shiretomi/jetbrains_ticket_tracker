@@ -1,9 +1,9 @@
 import time
 import re
+import html as html_py
 
 import asyncio
 import redis
-import html as html_py
 
 from bs4 import BeautifulSoup, Comment
 from aiogram import Bot, html
@@ -75,7 +75,7 @@ async def polling():
             logger.debug(f"len of tickets arr: ({len(tickets)})")
             await mention_new_ticket(tickets)
         else:
-            logger.info(f"No new tickets.")
+            logger.info("No new tickets.")
             logger.debug(f"len of tickets arr: ({len(tickets)})")
         time.sleep(100)
 
