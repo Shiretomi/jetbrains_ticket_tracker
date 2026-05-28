@@ -10,7 +10,7 @@ from aiogram import Bot, html
 from aiogram.enums import ParseMode
 from loguru import logger
 
-from services.ticket_tracker.components import kb
+from components import kb
 
 from common.utils.tickets_api import TicketsAPI
 from common.utils.config import config
