@@ -2,11 +2,11 @@ services:
   sla_tracker:
     build:
       context: .
-      dockerfile: src/services/SLA_tracker/Dockerfile
+      dockerfile: src/services/sla_tracker/Dockerfile
     container_name: sla_tracker_app
     restart: on-failure
     environment:
-      - PYTHONPATH=/app   
+      - PYTHONPATH=/app
     env_file: .env
     depends_on:
       - redis
@@ -23,7 +23,7 @@ services:
     container_name: ticket_tracker_app
     restart: on-failure
     environment:
-      - PYTHONPATH=/app   
+      - PYTHONPATH=/app
     env_file: .env
     depends_on:
       - redis
@@ -38,7 +38,7 @@ services:
     container_name: commands_handler_app
     restart: on-failure
     environment:
-      - PYTHONPATH=/app   
+      - PYTHONPATH=/app
     env_file: .env
     depends_on:
       - redis
@@ -67,13 +67,13 @@ services:
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus_data:/etc/prometheus
-    command: 
+    command:
       - '--config.file=/etc/prometheus/prometheus.yml'
     ports:
       - "9090:9090"
     networks:
       - monitoring
-  
+
   redis_exporter:
     image: oliver006/redis_exporter
     container_name: redis_exporter
@@ -104,7 +104,7 @@ services:
       - "9100:9100"
     networks:
       - monitoring
-  
+
   grafana:
     image: grafana/grafana
     container_name: grafana
@@ -112,7 +112,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=asdqwe123 # На проде заменить пароль 
+      - GF_SECURITY_ADMIN_PASSWORD=asdqwe123 # На проде заменить пароль
     volumes:
       - grafana_data:/var/lib/grafana
     depends_on:
@@ -124,10 +124,10 @@ volumes:
   redis_data:
   prometheus_data:
   grafana_data:
-  
+
 networks:
   bot_network:
     driver: bridge
-  
+
   monitoring:
     driver: bridge
