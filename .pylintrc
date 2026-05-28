@@ -1,0 +1,9 @@
+[MESSAGES CONTROL]
+disable=C0103, #filenames
+	C0114,
+	C0116,
+	C0303,
+	C0301, #for ignoring long api calls attribs
+
+[FORMAT]
+max-line-length=120
