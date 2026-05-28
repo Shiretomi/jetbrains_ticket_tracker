@@ -1,19 +1,20 @@
-import sys
-sys.path.append("./src")
+import asyncio
+import time
 
-from aiogram import Bot, html
-from aiogram.enums import ParseMode
+from datetime import datetime as dt
+
+
+import urllib3
+import redis
+
 from loguru import logger
+from aiogram.enums import ParseMode
+from aiogram import Bot, html
+
 from common.utils.tickets_api import TicketsAPI
 from common.models.ticket import Ticket
 from common.utils.config import config
-from datetime import datetime as dt
 from common.monitoring.metrics import start_metrics_server
-
-import redis
-import urllib3
-import asyncio
-import time
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
