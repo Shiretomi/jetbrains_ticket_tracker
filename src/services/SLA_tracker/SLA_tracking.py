@@ -74,8 +74,7 @@ async def polling():
                 pass
             elif sla < 0 and not r.sismember("tickets:known", ticket.ticket_id):
                 sla_broken.append(ticket.ticket_id)
-        
-        
+
         if len(sla_broken) != 0:
             logger.info(f"{len(sla_broken)} tickets with broken SLA.")
             await mention_broken_SLA(sla_broken)
