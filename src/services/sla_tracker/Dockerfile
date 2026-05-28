@@ -2,7 +2,7 @@ FROM python:3.11-slim as builder
 
 WORKDIR /app
 
-COPY ./src/services/SLA_tracker/requirements.txt .
+COPY ./src/services/sla_tracker/requirements.txt .
 
 COPY ./requirements.txt ./requirements_common.txt
 
