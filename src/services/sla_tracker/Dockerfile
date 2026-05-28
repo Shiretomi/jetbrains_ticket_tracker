@@ -18,7 +18,7 @@ COPY --from=builder /root/.local /root/.local
 
 COPY ./config ./config
 
-COPY ./src/services/SLA_tracker/SLA_tracking.py .
+COPY ./src/services/sla_tracker/SLA_tracking.py .
 
 COPY ./src/common ./common
 
