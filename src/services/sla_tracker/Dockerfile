@@ -25,4 +25,4 @@ COPY ./src/common ./common
 ENV PATH=/root/.local/bin:$PATH
 ENV PYTHONPATH=/app
 
-CMD ["python", "sla_tracking.py"]
+CMD ["python", "SLA_tracking.py"]
