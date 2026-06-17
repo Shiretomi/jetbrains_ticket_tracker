@@ -151,6 +151,21 @@ class TicketsAPI:
 
         return new_tickets
 
+    def get_tickets(self, lines_from) -> list:
+        URL = f"{self.BASE_URL}/api/issues"
+        ATTRIBS = f"?fields=idReadable,summary,description&query=project:{config['youtrack']['lines']['to_track_from']['project']}%20 State: {lines_from}'"
+        full_link = f"{URL}{ATTRIBS}"
+
+        tickets = requests.get(url=full_link, headers=self.HEADERS).json()
+        new_tickets = []
+
+        for ticket in tickets:
+            print(ticket)
+            new_ticket = Ticket.new_ticket(ticket)
+            new_tickets.append(new_ticket)
+
+        return new_tickets
+
     def _get_tickets_ids_for_sla_check(self) -> list:
         URL = f"{self.BASE_URL}/api/sortedIssues"
         ATTRIBS = f"?topRoot=100&skipRoot=0&flatten=true&query=state: {config['youtrack']['lines']['to_track_from']['sla_check']} Assignee: -Unassigned&folderId=108-0&fields=tree(id,summaryTextSearchResult(highlightRanges(startOffset,endOffset)))"

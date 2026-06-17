@@ -66,17 +66,29 @@ async def mention_new_ticket(tickets):
         logger.info(f"Ticket {ticket.ticket_id} mentioned.")
         r.sadd("tickets:new", ticket.ticket_id)
 
+async def mention_new_reply(tickets):
+    
+    logger.debug(tickets)    
+    
 
 async def polling():
     api = TicketsAPI()
+    lines = config["youtrack"]["lines"]["to_check_for_reply"]
     while True:
         tickets = api.get_new_ticket()
+        tickets_replied = api.get_tickets(lines)
         if len(tickets) != 0:
             logger.debug(f"len of tickets arr: ({len(tickets)})")
             await mention_new_ticket(tickets)
         else:
             logger.info("No new tickets.")
             logger.debug(f"len of tickets arr: ({len(tickets)})")
+        
+        if len(tickets_replied)!= 0:
+            logger.debug(f"len of tickets with reply arr: ({len(tickets_replied)})")
+        else:
+            logger.info("No new tickets with reply.")
+            logger.debug(f"len of tickets with reply arr: ({len(tickets_replied)})")    
         time.sleep(100)
 
 if __name__ == "__main__":
